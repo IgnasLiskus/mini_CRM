@@ -1,0 +1,107 @@
+<div class="container my-4">
+  <h2 class="mb-4">Nauja įmonė</h2>
+
+  <form [formGroup]="form" (ngSubmit)="register()" novalidate>
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label for="name" class="form-label">Įmonės pavadinimas *</label>
+        <input id="name" class="form-control" formControlName="name"
+               [class.is-invalid]="invalid(form.get('name'))" />
+        @if (invalid(form.get('name'))) {
+          <div class="invalid-feedback">
+            @if (form.get('name')?.errors?.['required']) { Laukas privalomas. }
+            @else if (form.get('name')?.errors?.['minlength']) { Mažiausiai 2 simboliai. }
+            @else if (form.get('name')?.errors?.['maxlength']) { Daugiausiai 30 simbolių. }
+          </div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label for="companyCode" class="form-label">Įmonės kodas</label>
+        <input id="companyCode" class="form-control" formControlName="companyCode"
+               [class.is-invalid]="invalid(form.get('companyCode'))" />
+        @if (invalid(form.get('companyCode'))) {
+          <div class="invalid-feedback">Leidžiami tik skaičiai.</div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label for="vatCode" class="form-label">PVM registracijos kodas</label>
+        <input id="vatCode" class="form-control" formControlName="vatCode" placeholder="LT123456789"
+               [class.is-invalid]="invalid(form.get('vatCode'))" />
+        @if (invalid(form.get('vatCode'))) {
+          <div class="invalid-feedback">Įveskite skaičius arba LT ir skaičius.</div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label for="address" class="form-label">Adresas</label>
+        <input id="address" class="form-control" formControlName="address" />
+      </div>
+
+      <div class="col-md-6">
+        <label for="email" class="form-label">El. pašto adresas *</label>
+        <input id="email" type="email" class="form-control" formControlName="email"
+               placeholder="info@imone.lt" [class.is-invalid]="invalid(form.get('email'))" />
+        @if (invalid(form.get('email'))) {
+          <div class="invalid-feedback">
+            @if (form.get('email')?.errors?.['required']) { Laukas privalomas. }
+            @else { Neteisingas el. pašto adresas. }
+          </div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label for="phone" class="form-label">Telefonas</label>
+        <input id="phone" class="form-control" formControlName="phone" placeholder="+37065312345"
+               [class.is-invalid]="invalid(form.get('phone'))" />
+        @if (invalid(form.get('phone'))) {
+          <div class="invalid-feedback">Formatas: +37065312345 (10–12 simbolių).</div>
+        }
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Kontaktai</h4>
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addContact()">+ Pridėti kontaktą</button>
+    </div>
+
+    <div formArrayName="contacts">
+      @for (contact of contacts.controls; track $index) {
+        <div class="card mb-3" [formGroupName]="$index">
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label">Vardas</label>
+                <input class="form-control" formControlName="firstName" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Pavardė</label>
+                <input class="form-control" formControlName="lastName" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Pareigos</label>
+                <input class="form-control" formControlName="position" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Telefono numeris</label>
+                <input class="form-control" formControlName="phone" placeholder="+37065312345"
+                       [class.is-invalid]="invalid(contact.get('phone'))" />
+                @if (invalid(contact.get('phone'))) {
+                  <div class="invalid-feedback">Formatas: +37065312345 (10–12 simbolių).</div>
+                }
+              </div>
+            </div>
+            @if (contacts.length > 1) {
+              <button type="button" class="btn btn-outline-danger btn-sm mt-3" (click)="removeContact($index)">Pašalinti</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registruotis</button>
+  </form>
+</div>
