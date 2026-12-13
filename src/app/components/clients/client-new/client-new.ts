@@ -22,7 +22,7 @@ export class ClientNew {
     address: [''],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', [Validators.minLength(10), Validators.maxLength(12), Validators.pattern(PHONE_PATTERN)]],
-    contacts: this.fb.array([this.createContact()]),
+    contacts: this.fb.array([this.createContact()], Validators.minLength(1)),
   });
 
   get contacts(): FormArray {
@@ -31,8 +31,8 @@ export class ClientNew {
 
   createContact(): FormGroup {
     return this.fb.group({
-      firstName: [''],
-      lastName: [''],
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
       position: [''],
       phone: ['', [Validators.minLength(10), Validators.maxLength(12), Validators.pattern(PHONE_PATTERN)]],
     });
