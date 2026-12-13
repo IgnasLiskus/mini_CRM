@@ -1,12 +1,9 @@
 import { Injectable } from '@angular/core';
-import { initializeApp } from 'firebase/app';
-import { addDoc, collection, deleteDoc, doc, getFirestore, onSnapshot } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
 import { Observable } from 'rxjs';
 
-import { enviroment } from '../../enviroment/enviroment';
+import { db } from './firebase';
 
-const app = initializeApp(enviroment.firebase);
-const db = getFirestore(app);
 const clientsRef = collection(db, 'clients');
 
 @Injectable({ providedIn: 'root' })

@@ -1,9 +1,14 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark">
   <div class="container">
     <span class="navbar-brand">Mini CRM</span>
-    <div class="navbar-nav">
-      <a class="nav-link" routerLink="/clients" routerLinkActive="active">Įmonės</a>
-      <a class="nav-link" routerLink="/clients/new" routerLinkActive="active">Nauja įmonė</a>
-    </div>
+
+    @if (auth.user(); as user) {
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" routerLink="/clients" routerLinkActive="active">Įmonės</a>
+        <a class="nav-link" routerLink="/clients/new" routerLinkActive="active">Nauja įmonė</a>
+      </div>
+      <span class="navbar-text me-3">{{ user.email }}</span>
+      <button class="btn btn-outline-light btn-sm" (click)="auth.logout()">Atsijungti</button>
+    }
   </div>
 </nav>

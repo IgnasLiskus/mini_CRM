@@ -1,0 +1,58 @@
+<div class="container my-5" style="max-width: 420px">
+  <h2 class="mb-4">{{ mode() === 'login' ? 'Prisijungimas' : 'Registracija' }}</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <label for="email" class="form-label">El. pašto adresas</label>
+      <input id="email" type="email" class="form-control" formControlName="email"
+             placeholder="vardas@imone.lt" [class.is-invalid]="invalid('email')" />
+      @if (invalid('email')) {
+        <div class="invalid-feedback">
+          @if (form.get('email')?.errors?.['required']) { El. paštas privalomas. }
+          @else { Neteisingas el. pašto adresas. }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Slaptažodis</label>
+      <input id="password" type="password" class="form-control" formControlName="password"
+             [class.is-invalid]="invalid('password')" />
+      @if (invalid('password')) {
+        <div class="invalid-feedback">
+          @if (form.get('password')?.errors?.['required']) { Slaptažodis privalomas. }
+          @else { Slaptažodis turi būti bent 6 simbolių. }
+        </div>
+      }
+    </div>
+
+    @if (mode() === 'register') {
+      <div class="mb-3">
+        <label for="confirm" class="form-label">Pakartokite slaptažodį</label>
+        <input id="confirm" type="password" class="form-control" formControlName="confirm"
+               [class.is-invalid]="form.get('confirm')?.touched && form.errors?.['mismatch']" />
+        @if (form.get('confirm')?.touched && form.errors?.['mismatch']) {
+          <div class="invalid-feedback">Slaptažodžiai nesutampa.</div>
+        }
+      </div>
+    }
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loading()">
+      {{ mode() === 'login' ? 'Prisijungti' : 'Registruotis' }}
+    </button>
+  </form>
+
+  <p class="mt-3 text-center">
+    @if (mode() === 'login') {
+      Neturite paskyros?
+      <a href="#" (click)="$event.preventDefault(); setMode('register')">Registruotis</a>
+    } @else {
+      Jau turite paskyrą?
+      <a href="#" (click)="$event.preventDefault(); setMode('login')">Prisijungti</a>
+    }
+  </p>
+</div>
